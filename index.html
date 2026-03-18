@@ -7,20 +7,133 @@
 			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
 		/>
 
-		<title>reveal.js</title>
+		<title>Fleetwood AI Automation Overview</title>
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@300;400;600;700&display=swap"
+			rel="stylesheet"
+		/>
 
 		<link rel="stylesheet" href="dist/reset.css" />
 		<link rel="stylesheet" href="dist/reveal.css" />
-		<link rel="stylesheet" href="dist/theme/black.css" />
+		<link rel="stylesheet" href="dist/theme/night.css" />
 
 		<!-- Theme used for syntax highlighted code -->
 		<link rel="stylesheet" href="dist/plugin/highlight/monokai.css" />
+
+		<style>
+			:root {
+				--r-main-font: "Outfit", sans-serif;
+				--r-heading-font: "Inter", sans-serif;
+				--r-heading-text-transform: none;
+				--r-heading-letter-spacing: -0.02em;
+				--r-heading-font-weight: 800;
+				--r-heading-color: #f8fafc;
+				--r-link-color: #0ea5e9;
+				--r-link-color-hover: #38bdf8;
+			}
+
+			.reveal {
+				font-family: var(--r-main-font);
+				font-size: 32px; /* Slightly smaller than default huge */
+			}
+
+			.reveal h1,
+			.reveal h2,
+			.reveal h3,
+			.reveal h4,
+			.reveal h5,
+			.reveal h6 {
+				font-family: var(--r-heading-font);
+				letter-spacing: var(--r-heading-letter-spacing);
+				font-weight: var(--r-heading-font-weight);
+				text-transform: var(--r-heading-text-transform);
+			}
+
+			.reveal h1 {
+				font-size: 2.8em;
+				background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
+				background-clip: text;
+				-webkit-background-clip: text;
+				-webkit-text-fill-color: transparent;
+				margin-bottom: 0.5em;
+			}
+
+			.reveal h2 {
+				font-size: 1.8em;
+				color: #e2e8f0;
+				margin-bottom: 0.8em;
+			}
+
+			.reveal h3 {
+				font-size: 1.2em;
+				color: #94a3b8;
+				font-weight: 400;
+				margin-bottom: 1em;
+			}
+
+			.reveal p,
+			.reveal li {
+				font-weight: 300;
+				line-height: 1.6;
+				color: #cbd5e1;
+			}
+
+			.reveal ul {
+				margin-top: 1em;
+			}
+
+			.reveal li {
+				margin-bottom: 0.5em;
+			}
+
+			.reveal strong {
+				color: #f1f5f9;
+				font-weight: 700;
+			}
+
+			/* Modern fragment style */
+			.reveal .fragment.fade-up {
+				transform: translateY(20px);
+			}
+
+			.reveal .fragment.visible {
+				transform: translateY(0);
+			}
+
+			/* Custom background accent */
+			.reveal::after {
+				content: "";
+				position: fixed;
+				top: 0;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				background: radial-gradient(
+						circle at 80% 20%,
+						rgba(14, 165, 233, 0.08) 0%,
+						transparent 50%
+					),
+					radial-gradient(
+						circle at 10% 80%,
+						rgba(99, 102, 241, 0.05) 0%,
+						transparent 40%
+					);
+				pointer-events: none;
+				z-index: -1;
+			}
+		</style>
 	</head>
 	<body>
 		<div class="reveal">
 			<div class="slides">
-				<section>Slide 1</section>
-				<section>Slide 2</section>
+				<section
+					data-markdown="presentation.md"
+					data-separator="^---$"
+					data-separator-vertical="^--$"
+				></section>
 			</div>
 		</div>
 
@@ -34,6 +147,10 @@
 			// - https://revealjs.com/config/
 			Reveal.initialize({
 				hash: true,
+				controls: true,
+				progress: true,
+				center: true,
+				transition: 'slide',
 
 				// Learn about plugins: https://revealjs.com/plugins/
 				plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
